@@ -56,7 +56,7 @@ final class DeviceSettingsController extends Controller
     {
         $device = $this->devices->resolve($widget->sensor, collect([$widget->sensor_id => $config]));
 
-        return Inertia::render('DeviceSettings', [
+        return Inertia::render('tchoblond59/compteurcycle::Settings', [
             'kind' => 'counter', 'widget' => $widget->only('id', 'sensor_id', 'name', 'dashboard_id'),
             'config' => $config,
             'controls' => array_map(fn ($action) => $action->definition(), array_values(DeviceActions::forDevice($device))),

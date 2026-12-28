@@ -13,7 +13,7 @@ Une installation existante réutilise ses configurations, son historique d’err
 
 ## Intégration dans LaraHome
 
-Le paquet `tchoblond59/compteurcycle` utilise `larahome/contracts ^0.2`. Le type `tchoblond59/compteurcycle:counter` fournit le composant `cycles`. La migration du cœur convertit les anciens identifiants. Le paquet conserve les tables existantes lors du retour arrière.
+Le paquet `tchoblond59/compteurcycle` utilise `larahome/contracts ^0.3`. Le type `tchoblond59/compteurcycle:counter` fournit le composant `cycles`. La migration du cœur convertit les anciens identifiants. Le paquet conserve les tables existantes lors du retour arrière.
 
 | Direction | Types MySensors | Effet |
 | --- | --- | --- |
@@ -27,6 +27,12 @@ Le paquet `tchoblond59/compteurcycle` utilise `larahome/contracts ^0.2`. Le type
 Comme dans le protocole historique, si le nombre reçu est inférieur au total enregistré, le [listener](src/CycleListener.php) le traite comme un compteur matériel remis à zéro. Il additionne alors les deux valeurs et renvoie le total hors aperçu. Cette convention suppose des trames ordonnées. Un ancien relevé reçu en retard peut être interprété comme une remise à zéro.
 
 
-## Version 1.1
+## Version 2.0
 
-Installer depuis le verrou Composer de [LaraHome](https://github.com/tchoblond59/LaraHome) avec Laravel 13 et `larahome/contracts ^0.2`. Sauvegarder la base avant la migration. Pour tester ce dépôt, définir `LARAHOME_PATH` vers la racine de l’hôte installé et lancer `php "$LARAHOME_PATH/vendor/bin/phpunit" -c phpunit.xml` avec PHP 8.5. Le bootstrap donne priorité aux classes de ce dépôt.
+Installer depuis le verrou Composer de [LaraHome](https://github.com/tchoblond59/LaraHome) avec Laravel 13 et `larahome/contracts ^0.3`. Sauvegarder la base avant la migration. Pour tester ce dépôt, définir `LARAHOME_PATH` vers la racine de l’hôte installé et lancer `php "$LARAHOME_PATH/vendor/bin/phpunit" -c phpunit.xml` avec PHP 8.5. Le bootstrap donne priorité aux classes de ce dépôt.
+
+## Interface Vue 3 et Inertia
+
+Le [point d’entrée](resources/js/index.ts) exporte le [widget](resources/js/Widgets/) et la [page de réglages](resources/js/Pages/Settings.vue). Le contrôleur demande `tchoblond59/compteurcycle::Settings`. L’hôte fournit Vue, Inertia, le SDK et la connexion temps réel.
+
+Après installation ou mise à jour dans LaraHome, lancer `npm ci` et `npm run build` à la racine de l’hôte. Vérifier la page et les commandes en aperçu avant d’activer le matériel. Voir le [guide des plugins](https://github.com/tchoblond59/LaraHome/blob/master/docs/plugins.md) pour le développement local et les tests.

@@ -25,7 +25,7 @@ final class CompteurCyclePlugin implements ProvidesWidgets, ProvidesSettings, Pr
 
     public function widgets(): array
     {
-        return [new WidgetDefinition('counter', 'Compteur de cycles', 'cycles')];
+        return [new WidgetDefinition('counter', 'Compteur de cycles', 'cycles', stateKey: 'cycles')];
     }
 
     public function settingsRoutes(): array
