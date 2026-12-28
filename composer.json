@@ -1,0 +1,25 @@
+{
+    "name": "tchoblond59/compteurcycle",
+    "description": "Native cycle counter and door controller for LaraHome",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Tchoblond59\\CompteurCycle\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Tchoblond59\\CompteurCycle\\CompteurCycleServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "bash tools/test"
+    },
+    "require": {
+        "php": "^8.4",
+        "larahome/contracts": "^0.2",
+        "laravel/framework": "^13.0"
+    }
+}
